@@ -3930,14 +3930,16 @@ const accessPoints = [
     address: "Via la gare de Fontenay",
     pk: 32460,
     lat: null,
-    lon: null
+    lon: null,
+    branch: "boissy"
   },
   {
     name: "Gare de Val de Fontenay",
     address: "Gare de Val de Fontenay",
     pk: 34421,
     lat: null,
-    lon: null
+    lon: null,
+    branch: "chessy"
   },
   {
     name: "CAT VDF (accès par badge), 199 rue Carnot, Fontenay sous Bois",
@@ -4282,105 +4284,112 @@ const accessPoints = [
     address: "Gare de St-Maur - L'Écluse",
     pk: 37476,
     lat: null,
-    lon: null
+    lon: null,
+    branch: "boissy"
   },
   {
     name: "3 av. Jean Brossolette, St Maur des fossés",
     address: "3 av. Jean Brossolette, St Maur des fossés",
     pk: 37200,
     lat: 48.80636689,
-    lon: 2.49329289
+    lon: 2.49329289,
+    branch: "boissy"
   },
   {
     name: "Gare de Joinville-le-Pont",
     address: "Gare de Joinville-le-Pont",
     pk: 35800,
     lat: null,
-    lon: null
+    lon: null,
+    branch: "boissy"
   },
   {
     name: "32 av. Foch, Joinville-le-Pont",
     address: "32 av. Foch, Joinville-le-Pont",
     pk: 35600,
     lat: null,
-    lon: null
+    lon: null,
+    branch: "boissy"
   },
   {
     name: "16 quai de Polangis, Joinville-le-Pont",
     address: "16 quai de Polangis, Joinville-le-Pont",
     pk: 35300,
     lat: 48.82212116,
-    lon: 2.46435795
+    lon: 2.46435795,
+    branch: "boissy"
   },
   {
     name: "47 bvd de l'Europe, Joinville-le-Pont",
     address: "47 bvd de l'Europe, Joinville-le-Pont",
     pk: 35150,
     lat: 48.81500797,
-    lon: 2.46438259
+    lon: 2.46438259,
+    branch: "boissy"
   },
   {
     name: "4 rue de l'Espérance, Joinville-le-Pont",
     address: "4 rue de l'Espérance, Joinville-le-Pont",
     pk: 35000,
     lat: null,
-    lon: null
-  },
-  {
-    name: "6 av. des Tilleuls, Nogent-sur-Marne",
-    address: "6 av. des Tilleuls, Nogent-sur-Marne",
-    pk: 34800,
-    lat: 48.83143509,
-    lon: 2.47019678
+    lon: null,
+    branch: "boissy"
   },
   {
     name: "20 bvd de la Marne, Nogent-sur-Marne",
     address: "20 bvd de la Marne, Nogent-sur-Marne",
     pk: 34650,
     lat: 48.83182648,
-    lon: 2.47057077
+    lon: 2.47057077,
+    branch: "boissy"
   },
   {
     name: "Gare de Nogent-sur-Marne",
     address: "Gare de Nogent-sur-Marne",
     pk: 34020,
     lat: null,
-    lon: null
+    lon: null,
+    branch: "boissy"
   },
   {
     name: "60 bvd de la République, Nogent-sur-Marne",
     address: "60 bvd de la République, Nogent-sur-Marne",
     pk: 33700,
     lat: null,
-    lon: null
+    lon: null,
+    branch: "boissy"
   },
   {
     name: "20 bvd de la Marne, Nogent-sur-Marne",
     address: "20 bvd de la Marne, Nogent-sur-Marne",
     pk: 33550,
     lat: null,
-    lon: null
+    lon: null,
+    branch: "boissy"
   },
   {
     name: "155 av. du Général Leclerc, Nogent-sur-Marne",
     address: "155 av. du Général Leclerc, Nogent-sur-Marne",
     pk: 33450,
     lat: null,
-    lon: null
+    lon: null,
+    branch: "boissy"
   },
   {
     name: "5 rue des Hautes Plainses, Fontenay (Accès difficile)",
     address: "5 rue des Hautes Plainses, Fontenay (Accès difficile)",
     pk: 33200,
     lat: null,
-    lon: null
+    lon: null,
+    branch: "boissy"
   },
   {
     name: "Gare de Fontenay",
     address: "Gare de Fontenay",
     pk: 32890,
     lat: null,
-    lon: null
+    lon: null,
+    branch: "boissy"
   },
   {
     name: "« Voie Kéhops » V1B, croisement rue des pommiers / rue des murs du parc, Vincennes",
@@ -4434,8 +4443,8 @@ const accessPoints = [
     name: "Joinville Chapsal, D86 av. du Tremblay (entrée du pont au-dessus de l'A4), Paris 12e",
     address: "D86 av. du Tremblay, entrée du pont au-dessus de l'A4, Paris 12e",
     pk: 34900,
-    lat: null,
-    lon: null,
+    lat: 48.82639000,
+    lon: 2.46500000,
     branch: "boissy"
   },
   {
@@ -8044,14 +8053,16 @@ function buildCalibrationPolylines() {
   function findNearestAccess(pk, branchHint = null) {
     if (pk == null) return null;
     
-    // Déterminer la branche du PK recherché selon sa valeur
+    // Déterminer la branche du PK recherché selon sa valeur.
+    // En zone de recouvrement Boissy/Chessy (après Vincennes), le PK seul ne suffit pas :
+    // on ne force pas Chessy — le bouton de branche (branchHint) fait foi.
     let pkBranch = null;
     if (pk <= BRANCH_COMMON_MAX) {
       pkBranch = "central";
-    } else if (pk >= BRANCH_CHESSY_MIN && pk <= BRANCH_CHESSY_MAX) {
-      pkBranch = "chessy";
     } else if (pk >= BRANCH_BOISSY_MIN && pk <= BRANCH_BOISSY_MAX) {
-      pkBranch = "boissy";
+      pkBranch = null; // ambigu : Boissy et Chessy se recouvrent
+    } else if (pk >= BRANCH_CHESSY_MIN && pk <= BRANCH_CHESSY_MAX) {
+      pkBranch = "chessy"; // hors plage Boissy (ex. au-delà de Boissy-Saint-Léger)
     }
     
     // Utiliser la branche spécifiée par l'utilisateur, sinon celle déterminée par le PK
