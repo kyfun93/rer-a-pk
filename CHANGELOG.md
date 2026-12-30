@@ -9,6 +9,11 @@
 ### Accès 16 800 Boissy
 - Ajout des coordonnées GPS du 72 av. du Bac pour que Waze puisse ouvrir la navigation.
 
+### GPS Waze des accès
+- Ajout des coordonnées GPS manquantes pour les gares et les accès dont l’adresse a pu être vérifiée.
+- Waze ouvre désormais une recherche d’adresse lorsque l’accès n’a toujours pas de GPS.
+- Les gares Parc de Saint-Maur et Champigny ont maintenant des coordonnées.
+
 ## Modifications précédentes
 
 ### Améliorations du système de calibrage et précision PK
