@@ -2,6 +2,12 @@
 
 ## Modifications récentes
 
+### Plan PK / gares / accès
+- Le fond de carte n’utilise plus les tuiles CARTO, qui affichent « API KEY REQUIRED » sans clé depuis le 25 septembre 2026.
+- Le plan s’appuie désormais sur les tuiles OpenStreetMap, avec un filtre sombre pour conserver le thème de l’application.
+
+## Modifications précédentes
+
 ### Améliorations du système de calibrage et précision PK
 
 #### 1. **Système d'interpolation amélioré**

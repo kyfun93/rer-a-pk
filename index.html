@@ -1913,6 +1913,16 @@
   color: #fff;
 }
 
+/* Tuiles OSM claires, assombries uniquement sur le fond de carte.
+   Les marqueurs, popups et contrôles restent dans leurs couleurs. */
+#orientationMap .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9);
+}
+
+#orientationMap img.leaflet-tile {
+  mix-blend-mode: normal;
+}
+
 /* Marqueur PK actuel (point central) */
 .leaflet-marker-pk-actuel {
   background: #3d7bff;
@@ -10497,16 +10507,15 @@ function detectBranch(lat, lon) {
     const mapElement = document.getElementById("orientationMap");
     if (!mapElement || orientationMap) return;
 
-    // Créer la carte avec un thème sombre (CartoDB Dark Matter)
+    // Créer la carte (fond OSM, thème sombre appliqué en CSS)
     orientationMap = L.map("orientationMap", {
       zoomControl: true,
       attributionControl: true,
     });
 
-    // Ajouter une couche de tuiles sombre (CartoDB Dark Matter)
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-      subdomains: "abcd",
+    // Tuiles OSM : CARTO exige une clé API depuis septembre 2026
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
       maxZoom: 19,
     }).addTo(orientationMap);
 
