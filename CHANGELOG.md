@@ -6,6 +6,9 @@
 - Le fond de carte n’utilise plus les tuiles CARTO, qui affichent « API KEY REQUIRED » sans clé depuis le 25 septembre 2026.
 - Le plan s’appuie désormais sur les tuiles OpenStreetMap, avec un filtre sombre pour conserver le thème de l’application.
 
+### Accès 16 800 Boissy
+- Ajout des coordonnées GPS du 72 av. du Bac pour que Waze puisse ouvrir la navigation.
+
 ## Modifications précédentes
 
 ### Améliorations du système de calibrage et précision PK
